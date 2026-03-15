@@ -10,11 +10,11 @@ services:
     volumes:
       - mongo-data:/data/db
     healthcheck:
-      test: "echo 'db.stats()' | mongosh --host localhost:27017 --authenticationDatabase admin -u root -p example || exit 1"
+      test: ["CMD-SHELL", "mongosh -u root -p example --authenticationDatabase admin --quiet --eval 'db.runCommand({ ping: 1 }).ok' | grep 1"]
       interval: 10s
       retries: 5
-      start_period: 30s
-      timeout: 10s
+      start_period: 60s
+      timeout: 30s
 
   webapp:
     build: .
